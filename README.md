@@ -1,188 +1,76 @@
 # Clips-Rank-Leaderboard
 Want to see how you´re helping us?😁
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Clips From Everywhere — Leaderboard</title>
-<style>
-  :root{
-    --bg:#ffffff;
-    --card:#fafafa;
-    --muted:#6b7280;
-    --accent:#ef4444;
-    --glass: rgba(0,0,0,0.04);
-    --shadow: 0 6px 20px rgba(16,24,40,0.06);
-    --radius:14px;
-  }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clips From Everywhere — Leaderboard</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#fafafa;
+      --muted:#6b7280;
+      --accent:#ef4444;
+      --glass: rgba(0,0,0,0.04);
+      --shadow: 0 6px 20px rgba(16,24,40,0.06);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+    .wrap{ width:100%; max-width:980px; }
+    header{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+    .brand{ display:flex; gap:14px; align-items:center; }
+    .logo{ width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#ff7766); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; box-shadow:var(--shadow); font-size:18px; }
+    h1{ font-size:20px; margin:0; }
+    p.lead{ margin:4px 0 0 0; font-size:13px; color:var(--muted); }
 
-  *{box-sizing:border-box}
-  body{
-    margin:0;
-    font-family:Inter, "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-    background:var(--bg);
-    color:#111827;
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
-    padding:32px;
-    display:flex;
-    align-items:flex-start;
-    justify-content:center;
-  }
+    .grid{ display:grid; grid-template-columns: 1fr 360px; gap:20px; }
 
-  .wrap{
-    width:100%;
-    max-width:980px;
-  }
+    .card{ background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); border:1px solid rgba(0,0,0,0.03); }
 
-  header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:16px;
-    margin-bottom:22px;
-  }
-  .brand{
-    display:flex;
-    gap:14px;
-    align-items:center;
-  }
-  .logo{
-    width:56px;
-    height:56px;
-    border-radius:12px;
-    background:linear-gradient(135deg,var(--accent),#ff7766);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:white;
-    font-weight:700;
-    box-shadow:var(--shadow);
-    font-size:18px;
-  }
-  h1{
-    font-size:20px;
-    margin:0;
-  }
-  p.lead{
-    margin:4px 0 0 0;
-    font-size:13px;
-    color:var(--muted);
-  }
+    .controls{ display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-bottom:12px; }
+    .btn{ background:#111827; color:white; padding:8px 12px; border-radius:10px; font-weight:600; text-decoration:none; border:none; cursor:pointer; font-size:13px; }
+    .btn.ghost{ background:transparent; color:var(--muted); border:1px solid rgba(0,0,0,0.06); }
+    .btn.accent{ background:var(--accent); }
 
-  .grid{
-    display:grid;
-    grid-template-columns: 1fr 360px;
-    gap:20px;
-  }
+    table{ width:100%; border-collapse:collapse; font-size:14px; }
+    thead th{ text-align:left; color:var(--muted); font-weight:600; padding:10px 8px; font-size:12px; }
+    tbody td{ padding:12px 8px; border-bottom:1px solid rgba(0,0,0,0.04); }
 
-  /* leaderboard card */
-  .card{
-    background:var(--card);
-    border-radius:var(--radius);
-    padding:18px;
-    box-shadow:var(--shadow);
-    border:1px solid rgba(0,0,0,0.03);
-  }
+    .rank{ width:56px; font-weight:700; color:#374151; }
+    .usercol{ display:flex; gap:10px; align-items:center; }
+    .avatar{ width:36px;height:36px;border-radius:8px;background:#111827;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px; }
+    .small{font-size:12px;color:var(--muted)}
 
-  .controls{
-    display:flex;
-    gap:8px;
-    align-items:center;
-    justify-content:flex-end;
-    margin-bottom:12px;
-  }
-  .btn{
-    background:#111827;
-    color:white;
-    padding:8px 12px;
-    border-radius:10px;
-    font-weight:600;
-    text-decoration:none;
-    border:none;
-    cursor:pointer;
-    font-size:13px;
-  }
-  .btn.ghost{
-    background:transparent;
-    color:var(--muted);
-    border:1px solid rgba(0,0,0,0.06);
-  }
-  .btn.accent{
-    background:var(--accent);
-  }
+    aside .card{position:sticky; top:32px;}
+    label{display:block;margin:10px 0 6px;font-size:13px;color:#374151}
+    input[type="text"], input[type="number"], textarea{ width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(0,0,0,0.06); background:transparent; color:#111; outline:none; font-size:14px; }
+    textarea{min-height:80px;resize:vertical}
+    .muted{font-size:12px;color:var(--muted);margin-top:8px}
 
-  table{
-    width:100%;
-    border-collapse:collapse;
-    font-size:14px;
-  }
-  thead th{
-    text-align:left;
-    color:var(--muted);
-    font-weight:600;
-    padding:10px 8px;
-    font-size:12px;
-  }
-  tbody td{
-    padding:12px 8px;
-    border-bottom:1px solid rgba(0,0,0,0.04);
-  }
+    .actions{ display:flex; gap:10px; margin-top:12px; }
+    .note{ margin-top:12px; font-size:13px; color:var(--muted); }
 
-  .rank{
-    width:56px;
-    font-weight:700;
-    color:#374151;
-  }
-  .usercol{
-    display:flex;
-    gap:10px;
-    align-items:center;
-  }
-  .avatar{
-    width:36px;height:36px;border-radius:8px;background:#111827;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;
-  }
-  .small{font-size:12px;color:var(--muted)}
-
-  /* sidebar form */
-  aside .card{position:sticky; top:32px;}
-  label{display:block;margin:10px 0 6px;font-size:13px;color:#374151}
-  input[type="text"], input[type="number"], textarea{
-    width:100%;
-    padding:10px 12px;
-    border-radius:10px;
-    border:1px solid rgba(0,0,0,0.06);
-    background:transparent;
-    color:#111;
-    outline:none;
-    font-size:14px;
-  }
-  textarea{min-height:80px;resize:vertical}
-  .muted{font-size:12px;color:var(--muted);margin-top:8px}
-
-  .actions{
-    display:flex;
-    gap:10px;
-    margin-top:12px;
-  }
-
-  .note{
-    margin-top:12px;
-    font-size:13px;
-    color:var(--muted);
-  }
-
-  /* responsive */
-  @media (max-width:880px){
-    .grid{grid-template-columns:1fr; padding-bottom:60px}
-    aside .card{position:relative; top:auto}
-  }
-</style>
+    @media (max-width:880px){
+      .grid{grid-template-columns:1fr; padding-bottom:60px}
+      aside .card{position:relative; top:auto}
+    }
+  </style>
 </head>
 <body>
 <div class="wrap">
-
   <header>
     <div class="brand">
       <div class="logo">CFE</div>
@@ -202,7 +90,6 @@ Want to see how you´re helping us?😁
   </header>
 
   <div class="grid">
-    <!-- Leaderboard list -->
     <main>
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
@@ -210,7 +97,6 @@ Want to see how you´re helping us?😁
             <strong>Top Crew</strong>
             <div class="small">Sorted by points — highest first</div>
           </div>
-
           <div class="controls">
             <button class="btn ghost" id="refreshBtn">Refresh</button>
             <button class="btn ghost" id="clearBtn">Clear</button>
@@ -241,7 +127,6 @@ Want to see how you´re helping us?😁
       </div>
     </main>
 
-    <!-- Sidebar: Add / Manage -->
     <aside>
       <div class="card">
         <strong>Add Yourself</strong>
@@ -285,15 +170,9 @@ Want to see how you´re helping us?😁
 </div>
 
 <script>
-/*
-  Simple client-side leaderboard stored in localStorage.
-  - Clean minimalist UI
-  - Export/import (JSON/CSV)
-  - Admin mode (local passcode) to remove entries
-  - Meant to be hosted on GitHub Pages or similar
-*/
-
+/* client-side leaderboard stored in localStorage */
 const STORAGE_KEY = 'cfe_leaderboard_v1';
+function idGen(){ return 'id_' + Math.random().toString(36).slice(2,10); }
 const DEFAULT_SAMPLE = [
   { id: idGen(), handle: '@clipking', points: 540, note: 'Top engager' },
   { id: idGen(), handle: '@trendhunter', points: 480, note: 'Daily sharer' },
@@ -302,8 +181,6 @@ const DEFAULT_SAMPLE = [
   { id: idGen(), handle: '@dailyclips', points: 330, note: '' }
 ];
 
-function idGen(){ return 'id_' + Math.random().toString(36).slice(2,10); }
-
 function loadData(){
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -311,28 +188,23 @@ function loadData(){
     return JSON.parse(raw);
   } catch(e){ return []; }
 }
-
 function saveData(list){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
   render();
 }
-
 function addEntry(entry){
   const list = loadData();
   list.push(entry);
   saveData(list);
 }
-
 function removeEntry(id){
   let list = loadData().filter(x => x.id !== id);
   saveData(list);
 }
-
 function clearAll(){
   localStorage.removeItem(STORAGE_KEY);
   render();
 }
-
 function csvEscape(v){
   if (v == null) return '';
   v = String(v);
@@ -341,7 +213,6 @@ function csvEscape(v){
   }
   return v;
 }
-
 function exportCSV(){
   const list = loadData();
   const header = ['id','handle','points','note'];
@@ -349,7 +220,6 @@ function exportCSV(){
   const csv = header.join(',') + '\n' + rows.join('\n');
   downloadFile('leaderboard.csv', csv, 'text/csv');
 }
-
 function exportJSON(){
   const list = loadData();
   const json = JSON.stringify(list, null, 2);
@@ -365,17 +235,13 @@ function downloadFile(filename, content, type){
   a.remove();
   URL.revokeObjectURL(url);
 }
-
-// import JSON or CSV
 function handleImportFile(file){
   const reader = new FileReader();
   reader.onload = (e) => {
     const txt = e.target.result;
-    // try JSON
     try {
       const parsed = JSON.parse(txt);
       if(Array.isArray(parsed)){
-        // ensure items have id
         const normalized = parsed.map(p => ({
           id: p.id || idGen(),
           handle: p.handle || p.username || ('@' + (p.username || 'user')),
@@ -387,7 +253,6 @@ function handleImportFile(file){
         return;
       }
     } catch(err){}
-    // try CSV fallback
     const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     const header = lines[0].split(',').map(h => h.replace(/(^"|"$)/g,'').trim().toLowerCase());
     const data = [];
@@ -412,7 +277,6 @@ function handleImportFile(file){
   reader.readAsText(file);
 }
 function parseCsvLine(line){
-  // simple CSV parse; supports quoted fields
   const out = [];
   let cur = '';
   let inQuotes = false;
@@ -426,8 +290,6 @@ function parseCsvLine(line){
   out.push(cur);
   return out;
 }
-
-// rendering
 function render(){
   const tbody = document.getElementById('leaderBody');
   const list = loadData().slice().sort((a,b) => Number(b.points) - Number(a.points));
@@ -452,7 +314,7 @@ function render(){
   `.trim()).join('');
 }
 
-// UI bindings
+/* UI bindings */
 document.getElementById('addForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const handle = document.getElementById('handle').value.trim();
@@ -497,7 +359,6 @@ document.getElementById('importFile').addEventListener('change', (e) => {
   e.target.value = '';
 });
 
-// Admin code (local)
 let adminCode = localStorage.getItem('cfe_admin_code') || '';
 document.getElementById('setCodeBtn').addEventListener('click', () => {
   const val = document.getElementById('adminCode').value.trim();
@@ -511,7 +372,6 @@ document.getElementById('enterAdminBtn').addEventListener('click', () => {
   const attempt = prompt('Enter admin code:');
   if(!attempt) return;
   if(attempt === localStorage.getItem('cfe_admin_code')) {
-    // enable removal UI
     openAdminPanel();
   } else {
     alert('Wrong code.');
@@ -531,9 +391,8 @@ function openAdminPanel(){
   }
 }
 
-// init
+/* init */
 if(!localStorage.getItem(STORAGE_KEY)) {
-  // create empty default
   saveData([]);
 }
 render();
